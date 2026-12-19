@@ -2,6 +2,8 @@
 
 A music player for [Atmos](https://github.com/samsaraserenade/atmos-desktop): your library, album by album.
 
+![Music in Atmos](.github/screenshot.webp)
+
 - Albums from the folders you give it, sorted by when they were added, year, artist, album or genre, or shuffled
 - Search from the title row: click the song's name, or press Ctrl+F
 - New, changed and removed songs picked up by themselves
