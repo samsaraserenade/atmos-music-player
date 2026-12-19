@@ -1,6 +1,6 @@
 # Music
 
-A music player for [Atmos](https://github.com/samsaraserenade/atmos-desktop): your library, album by album.
+An absolute classic, reimagined for [Atmos](https://github.com/samsaraserenade/atmos-desktop).
 
 ![Music in Atmos](.github/screenshot.webp)
 
