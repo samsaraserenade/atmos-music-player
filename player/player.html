@@ -1,0 +1,288 @@
+<div id="parallax-bg"></div>
+<div class="frost-overlay"></div>
+
+<audio id="audio-player"></audio>
+<input type="file" id="bg-upload" accept="image/*">
+<input type="file" id="music-upload" accept="audio/*" multiple>
+
+
+<div id="media-fullscreen">
+  <div id="media-panel">
+    <div id="mp-left">
+      <div id="mp-album-art-wrap">
+        <div id="mp-album-art" title="Load audio files">💿</div>
+      </div>
+      <div id="mp-track-meta">
+        <div id="mp-track-name">No track loaded</div>
+        <div id="mp-track-sub">Click to search</div>
+      </div>
+    </div>
+    <div id="mp-spine">
+      <div id="mp-controls">
+        <button class="mp-ctrl-btn xs" id="mp-shuffle-btn" title="Shuffle">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/></svg>
+        </button>
+        <button class="mp-ctrl-btn sm" id="mp-prev-btn" title="Previous">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>
+        </button>
+        <button class="mp-ctrl-btn lg" id="mp-pp-main">
+          <svg id="mp-pp-icon-play" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          <svg id="mp-pp-icon-pause" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="display:none"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+        </button>
+        <button class="mp-ctrl-btn sm" id="mp-next-btn" title="Next">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zm2.5-6 5.5 4V8z"/><rect x="16" y="6" width="2" height="12"/></svg>
+        </button>
+        <button class="mp-ctrl-btn xs" id="mp-repeat-btn" title="Repeat">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 014-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg>
+        </button>
+      </div>
+      <div id="mp-seek-row">
+        <span id="mp-cur-fs">0:00</span>
+        <div id="mp-seek-track">
+          <div id="mp-seek-fill"></div>
+          <div id="mp-seek-thumb"></div>
+          <canvas id="mp-viz-canvas"></canvas>
+          <input type="range" id="mp-seek-input" min="0" max="100" value="0" step="0.1">
+        </div>
+        <span id="mp-dur-fs">0:00</span>
+      </div>
+      <div id="mp-right">
+        <span class="mp-vol-icon" id="mp-mute-btn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>
+        </span>
+        <div id="mp-vol-track">
+          <div id="mp-vol-fill"></div>
+          <input type="range" id="mp-vol-input" min="0" max="100" value="100">
+        </div>
+        <span id="mp-vol-pct">100%</span>
+        <button id="mp-bar-back" style="display:none">
+          <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
+          Albums
+        </button>
+      </div>
+    </div>
+  </div>
+  <div id="mp-browser-wrap">
+    <div id="mp-browser">
+      <div id="mp-browser-header">
+        <button id="mp-browser-back" style="display:none">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
+          Albums
+        </button>
+        <span id="mp-browser-title">Library</span>
+        <div id="mp-browser-tabs">
+          <button class="mp-btab active" id="mp-btab-lib">Library</button>
+        </div>
+        <span id="mp-browser-count"></span>
+      </div>
+      <div id="mp-album-grid"></div>
+      <div id="mp-track-list"></div>
+      <div id="mp-side-queue"></div>
+    </div>
+  </div>
+</div>
+
+<div id="ctx-menu">
+  <div class="ctx-item" id="bg-item">
+    <svg class="ctx-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span class="ctx-lbl2">Background image…</span>
+  </div>
+
+  <div class="ctx-item" id="acc-settings">
+    <svg class="ctx-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span class="ctx-lbl2">Settings</span>
+  </div>
+
+</div>
+
+<!-- ── Settings window ── -->
+<div id="settings-scrim"></div>
+<div id="settings-drawer" role="dialog" aria-label="Settings">
+  <div id="settings-drawer-header">
+    <span id="settings-drawer-title">Settings</span>
+    <button id="settings-drawer-close" title="Close">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+
+  <div class="settings-panel active" id="settings-panel-main">
+
+    <section class="sd-section">
+      <h3 class="sd-heading">Library</h3>
+      <div id="lib-folder-list"></div>
+      <span class="lib-empty-hint" id="lib-empty-hint">No folders yet</span>
+      <div class="lib-status-row"><div class="lib-status" id="lib-status"></div></div>
+      <div class="lib-progress-bar" id="lib-progress-bar"><div class="lib-progress-fill" id="lib-progress-fill"></div></div>
+      <div class="sd-actions">
+        <button class="sd-button" id="lib-add-btn">Add folder</button>
+        <button class="sd-button" id="lib-rescan-btn">Rescan</button>
+      </div>
+    </section>
+
+    <section class="sd-section">
+      <h3 class="sd-heading">Background</h3>
+      <label class="sd-row">
+        <span class="sd-label">Album cover</span>
+        <span class="sd-toggle"><input type="checkbox" id="bg-cover-art-toggle" checked><div class="sd-ttrack"></div><div class="sd-tthumb"></div></span>
+      </label>
+      <div class="sd-row">
+        <span class="sd-label">Image</span>
+        <button class="sd-button" id="bg-item-drawer">Choose…</button>
+      </div>
+      <div class="sd-slider-row">
+        <span class="sd-slider-label">Brightness</span>
+        <input type="range" id="atm-brightness" class="crange lib-range" min="10" max="100" step="1" value="100">
+        <span class="sd-slider-val" id="atm-brightness-val">100%</span>
+      </div>
+      <div class="sd-slider-row">
+        <span class="sd-slider-label">Blur</span>
+        <input type="range" id="atm-glass-blur" class="crange lib-range" min="0" max="50" step="1" value="0">
+        <span class="sd-slider-val" id="atm-glass-blur-val">0px</span>
+      </div>
+      <div class="sd-slider-row">
+        <span class="sd-slider-label">Saturation</span>
+        <input type="range" id="atm-glass-sat" class="crange lib-range" min="0" max="200" step="1" value="100">
+        <span class="sd-slider-val" id="atm-glass-sat-val">100%</span>
+      </div>
+      <div class="sd-slider-row">
+        <span class="sd-slider-label">Vignette</span>
+        <input type="range" id="atm-vignette" class="crange lib-range" min="0" max="100" step="1" value="0">
+        <span class="sd-slider-val" id="atm-vignette-val">0%</span>
+      </div>
+      <div class="sd-slider-row">
+        <span class="sd-slider-label">Parallax</span>
+        <input type="range" id="px-strength" class="crange lib-range" min="0" max="100" step="1" value="0">
+        <span class="sd-slider-val" id="px-strength-val">0%</span>
+      </div>
+    </section>
+
+    <section class="sd-section">
+      <h3 class="sd-heading">Albums</h3>
+      <label class="sd-row">
+        <span class="sd-label">Labels</span>
+        <span class="sd-toggle"><input type="checkbox" id="album-labels-toggle" checked><div class="sd-ttrack"></div><div class="sd-tthumb"></div></span>
+      </label>
+      <div class="sd-slider-row">
+        <span class="sd-slider-label">Dim</span>
+        <input type="range" id="album-dim-slider" class="crange lib-range" min="0" max="100" step="5" value="5">
+        <span class="sd-slider-val" id="album-dim-val">5%</span>
+      </div>
+      <div class="sd-slider-row">
+        <span class="sd-slider-label">Cover size</span>
+        <input type="range" id="lib-cover-size" class="crange lib-range" min="60" max="180" step="4" value="160">
+        <span class="sd-slider-val" id="lib-cover-size-val">160px</span>
+      </div>
+      <div class="sd-slider-row">
+        <span class="sd-slider-label">Panel</span>
+        <input type="range" id="lib-browser-opacity" class="crange lib-range" min="10" max="100" step="1" value="69">
+        <span class="sd-slider-val" id="lib-browser-opacity-val">69%</span>
+      </div>
+    </section>
+
+    <section class="sd-section">
+      <h3 class="sd-heading">Waveform</h3>
+      <div class="sd-row">
+        <span class="sd-label">Colour</span>
+        <div class="sd-seg" id="sc-mode-seg">
+          <button data-mode="solid">Solid</button><button data-mode="gradient">Gradient</button><button data-mode="auto">Auto</button>
+        </div>
+      </div>
+      <div id="sc-gradient-panel" class="sd-row sd-swatch-row" style="display:none">
+        <div class="sd-color-dots">
+          <div class="sd-color-dot" id="sd-dot-0" style="background:#ffffff"><input type="color" class="sc-color-inp" id="sc-stop-0" value="#ffffff" title="Stop 1"></div>
+          <div class="sd-color-dot" id="sd-dot-1" style="background:#a3a3a3"><input type="color" class="sc-color-inp" id="sc-stop-1" value="#a3a3a3" title="Stop 2"></div>
+          <div class="sd-color-dot" id="sd-dot-2" style="background:#525252"><input type="color" class="sc-color-inp" id="sc-stop-2" value="#525252" title="Stop 3"></div>
+        </div>
+        <div class="sd-grad-bar" id="sc-gradient-preview"></div>
+      </div>
+      <div id="sc-solid-panel" class="sd-row sd-swatch-row">
+        <div class="sd-color-dots">
+          <div class="sd-color-dot" id="sd-dot-solid" style="background:#ffffff"><input type="color" class="sc-color-inp" id="sc-solid-inp" value="#ffffff" title="Colour"></div>
+        </div>
+        <div class="sd-grad-bar" id="sc-solid-preview" style="background:#ffffff"></div>
+      </div>
+      <div id="sc-auto-panel" class="sd-row sd-swatch-row" style="display:none">
+        <span class="sd-sublabel">Taken from the background</span>
+        <div class="sd-grad-bar" id="sc-auto-preview"></div>
+      </div>
+      <div class="sd-slider-row">
+        <span class="sd-slider-label">Opacity</span>
+        <input type="range" id="lib-seekbar-opacity" class="crange lib-range" min="10" max="100" step="1" value="80">
+        <span class="sd-slider-val" id="lib-seekbar-opacity-val">80%</span>
+      </div>
+    </section>
+
+  </div>
+</div><!-- /settings-drawer -->
+<!-- Album right-click context menu -->
+<div id="alb-ctx-menu">
+  <div class="alb-ctx-sep tg-sep"></div>
+  <div class="alb-ctx-item" id="alb-ctx-play">
+    <svg class="alb-ctx-ico" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+    Play Album
+  </div>
+  <div class="alb-ctx-item" id="alb-ctx-queue">
+    <svg class="alb-ctx-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h18M3 12h14M3 18h10" stroke-linecap="round"/><circle cx="19" cy="18" r="3"/><path d="M19 15v3" stroke-linecap="round"/></svg>
+    Add to Queue
+  </div>
+  <div class="alb-ctx-sep"></div>
+  <div class="alb-ctx-item" id="alb-ctx-show-folder">
+    <svg class="alb-ctx-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Show in folder
+  </div>
+  <div class="alb-ctx-item" id="alb-ctx-labels">
+    <svg class="alb-ctx-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h10M4 17h6"/></svg>
+    <span id="alb-ctx-labels-text">Hide names</span>
+  </div>
+</div>
+
+<!-- Track right-click context menu -->
+<div id="trk-ctx-menu">
+  <div class="alb-ctx-sep tg-sep"></div>
+  <div class="alb-ctx-item" id="trk-ctx-play">
+    <svg class="alb-ctx-ico" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+    Play
+  </div>
+  <div class="alb-ctx-item" id="trk-ctx-queue">
+    <svg class="alb-ctx-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h18M3 12h14M3 18h10" stroke-linecap="round"/><circle cx="19" cy="18" r="3"/><path d="M19 15v3" stroke-linecap="round"/></svg>
+    Add to Queue
+  </div>
+  <div class="alb-ctx-sep"></div>
+  <div class="alb-ctx-item" id="trk-ctx-show">
+    <svg class="alb-ctx-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Show in folder
+  </div>
+</div>
+
+<!-- Cover Art Editor backdrop -->
+<div id="cover-editor-backdrop"></div>
+
+<!-- Cover Art Editor modal -->
+<div id="cover-editor-modal">
+  <div class="cover-editor-header">
+    <span class="cover-editor-header-label">Edit Cover Art</span>
+    <button id="cover-editor-close" title="Close">✕</button>
+  </div>
+  <div id="cover-editor-drop-zone">
+    <img id="cover-editor-preview" alt="" style="display:none">
+    <div id="cover-editor-placeholder">
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.9)" stroke-width="1.4">
+        <rect x="3" y="3" width="18" height="18" rx="2.5"/>
+        <circle cx="8.5" cy="8.5" r="1.5" fill="rgba(255,255,255,0.9)" stroke="none"/>
+        <path d="M3 16l5-5 4 4 3-3 6 6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="cover-editor-ph-label">Drop image or click to browse</span>
+      <span class="cover-editor-ph-sub">JPEG · PNG · WEBP</span>
+    </div>
+  </div>
+  <input type="file" id="cover-editor-file-input" accept="image/jpeg,image/png,image/webp,image/gif" style="display:none">
+  <div class="cover-editor-info">
+    <span id="cover-editor-title"></span>
+    <span id="cover-editor-artist"></span>
+  </div>
+  <div id="cover-editor-status"></div>
+  <div class="cover-editor-footer">
+    <button class="cover-editor-btn" id="cover-editor-cancel">Cancel</button>
+    <button class="cover-editor-btn primary" id="cover-editor-save" disabled>Save</button>
+  </div>
+</div>

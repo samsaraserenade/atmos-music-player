@@ -1,0 +1,2 @@
+// What node-taglib-sharp asks of crypto (a Matroska attachment's id): random bytes, from the frame's own crypto.
+module.exports = { randomFillSync: b => { globalThis.crypto.getRandomValues(b); return b; }, randomBytes: n => { const b = new Uint8Array(n); globalThis.crypto.getRandomValues(b); return Buffer.from(b); }, randomInt: (a, b) => { if (b === undefined) { b = a; a = 0; } const u = new Uint32Array(1); globalThis.crypto.getRandomValues(u); return a + (u[0] % (b - a)); } };

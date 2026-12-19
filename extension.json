@@ -1,0 +1,25 @@
+{
+  "apiVersion": 4,
+  "engines": {
+    "atmos": ">=2.0.13"
+  },
+  "version": "0.18.1",
+  "publisher": "atmos",
+  "runtime": "frame",
+  "isolation": "origin",
+  "exports": {},
+  "displayName": "Music",
+  "banner": "store/banner.webp",
+  "description": "An absolute classic, reimagined for Atmos: your library, album by album.",
+  "about": "An absolute classic, reimagined for Atmos.",
+  "contributes": {
+    "panel": {
+      "label": "Music",
+      "icon": "icon.svg",
+      "glass": true
+    }
+  },
+  "permissions": {
+    "folders": "write"
+  }
+}
